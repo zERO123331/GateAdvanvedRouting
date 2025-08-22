@@ -9,20 +9,40 @@ import (
 
 var Highest = RoutingFunc{
 	Name: "highest",
-	Func: func(proxy *proxy.Proxy, node *Route.Node) *server.Server {
+	Func: func(p *proxy.Proxy, node *Route.Node) *server.Server {
 		serverSlice := make([]server.Server, len(node.ChildServers))
 		for _, v := range node.ChildServers {
 			serverSlice = append(serverSlice, *v)
 		}
 		highest := 0
-		var highestServer *server.Server
+		var highestServer proxy.RegisteredServer
+		var registeredServers []proxy.RegisteredServer
 		for _, server := range serverSlice {
-			registeredServer := proxy.Server(server.Name())
-			if registeredServer.Players().Len() > highest {
-				highest = registeredServer.Players().Len()
-				highestServer = &server
+			for _, registeredServer := range p.Servers() {
+				if server.Name() == registeredServer.ServerInfo().Name() {
+					registeredServers = append(registeredServers, registeredServer)
+				}
 			}
 		}
-		return highestServer
+
+		for _, server := range registeredServers {
+			if server.Players().Len() == 0 {
+				if highest > 0 {
+					continue
+				}
+				highestServer = server
+				continue
+			}
+			if server.Players().Len() > highest {
+				highest = server.Players().Len()
+				highestServer = server
+			}
+		}
+		for _, server := range serverSlice {
+			if server.Name() == highestServer.ServerInfo().Name() {
+				return &server
+			}
+		}
+		return nil
 	},
 }

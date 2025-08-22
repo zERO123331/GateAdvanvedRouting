@@ -55,6 +55,10 @@ func (r *Router) SetupRoutes(p *proxy.Proxy) error {
 }
 
 func (r *Router) GetRoute(Route Route, proxy *proxy.Proxy) proxy.RegisteredServer {
+	if len(Route) == 0 {
+		name := r.Root.ChooseServer(proxy).Name()
+		return proxy.Server(name)
+	}
 	current := r.Root
 	var previous *Node
 	Route = append(Route, "")

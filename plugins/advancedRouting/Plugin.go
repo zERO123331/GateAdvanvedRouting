@@ -2,10 +2,12 @@ package advancedRouting
 
 import (
 	"GateAdvanvedRouting/plugins/advancedRouting/config"
+	"GateAdvanvedRouting/plugins/advancedRouting/events"
 	"context"
 	"os"
 
 	"github.com/go-logr/logr"
+	"github.com/robinbraemer/event"
 	"go.minekube.com/gate/pkg/edition/java/proxy"
 	"gopkg.in/yaml.v3"
 )
@@ -46,6 +48,11 @@ func Init(ctx context.Context, p *proxy.Proxy) error {
 		log.Error(err, "Failed to setup routes")
 		return err
 	}
+
+	log.Info("Successfully loaded routeConfig.yml")
+	log.Info("Registering Events...")
+	event.Subscribe(p.Event(), 0, events.ChooseInitialServerEvent(router, p))
+	log.Info("Events registered")
 
 	return nil
 }
