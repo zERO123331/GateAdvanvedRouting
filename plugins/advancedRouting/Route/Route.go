@@ -39,6 +39,13 @@ type Router struct {
 }
 
 func (r *Router) VerifyRoute(Route Route) error {
+	current := r.Root
+	for _, v := range Route {
+		if current.ChildNodes[v] == nil && current.ChildServers[v] == nil {
+			return fmt.Errorf("route %v does not exist", Route)
+		}
+		current = current.ChildNodes[v]
+	}
 	return nil
 }
 
