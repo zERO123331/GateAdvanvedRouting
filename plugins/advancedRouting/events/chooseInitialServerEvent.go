@@ -8,6 +8,7 @@ import (
 
 func ChooseInitialServerEvent(r *Route.Router, p *proxy.Proxy) func(*proxy.PlayerChooseInitialServerEvent) {
 	return func(e *proxy.PlayerChooseInitialServerEvent) {
-		e.SetInitialServer(r.GetRoute(Route.Route{}, p))
+		targert, _ := r.GetRoute(Route.Route{}, p)
+		e.SetInitialServer(targert)
 	}
 }

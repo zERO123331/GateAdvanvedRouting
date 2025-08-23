@@ -59,6 +59,9 @@ func Init(ctx context.Context, p *proxy.Proxy) error {
 	p.Command().Register(brigodier.Literal("treeswitcher").Then(brigodier.Argument("path", brigodier.String).Executes(command.Command(func(c *command.Context) error {
 		return router.RouteCommand(c, p)
 	}))))
+	p.Command().Register(brigodier.Literal("relative").Then(brigodier.Argument("path", brigodier.String).Executes(command.Command(func(c *command.Context) error {
+		return router.RelativeRouteCommand(c, p)
+	}))))
 
 	return nil
 }
