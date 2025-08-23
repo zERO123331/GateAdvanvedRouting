@@ -3,11 +3,22 @@ package Route
 import (
 	"GateAdvanvedRouting/plugins/advancedRouting/server"
 	"fmt"
+	"strings"
 
+	"go.minekube.com/common/minecraft/component"
+	"go.minekube.com/gate/pkg/command"
 	"go.minekube.com/gate/pkg/edition/java/proxy"
 )
 
 type Route []string
+
+func (r Route) String() string {
+	var s string
+	for _, v := range r {
+		s += v + " "
+	}
+	return s
+}
 
 type Node struct {
 	ChildNodes       map[string]*Node          `yaml:"children,omitempty"`
@@ -95,6 +106,24 @@ func (r *Router) Route(Route Route, player proxy.Player, proxy *proxy.Proxy) err
 	if err != nil {
 		fmt.Println(res)
 		fmt.Println(err)
+		return err
+	}
+	return nil
+}
+
+func (r *Router) RouteCommand(c *command.Context, p *proxy.Proxy) error {
+	stringPath := c.Arguments["path"].Result.(string)
+	var path Route = strings.Split(stringPath, "/")
+	player := fmt.Sprint(c.Source)
+
+	err := r.Route(path, p.PlayerByName(player), p)
+	if err != nil {
+		err := c.Source.SendMessage(&component.Text{
+			Content: "Failed to route to " + stringPath + "",
+		})
+		if err != nil {
+			return err
+		}
 		return err
 	}
 	return nil

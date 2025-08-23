@@ -1,4 +1,10 @@
-the basic functionality is in place BUT there is currently no dedicated command for switching between servers via a path which makes this plugin useless.
-you can however use the /server command to switch between servers.
-the plugin also supports custom functions for determining on which server in a node a player should be connected to.
+The code is a mess BUT the plugin currently has following features:
+ - configurable routes
+ - configurable and addable functions for choosing a server in a route
+ - /treeswitcher command for switching between servers via their "directory" instead of their name
+The plugin currently has no support for:
+ - servers added via the api or the config
+ - my other plugins
+
+I may have forgotten some features and unsupported features.
 DONT USE THIS IN ITS CURRENT STATE

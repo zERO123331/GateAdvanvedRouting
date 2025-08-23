@@ -8,6 +8,8 @@ import (
 
 	"github.com/go-logr/logr"
 	"github.com/robinbraemer/event"
+	"go.minekube.com/brigodier"
+	"go.minekube.com/gate/pkg/command"
 	"go.minekube.com/gate/pkg/edition/java/proxy"
 	"gopkg.in/yaml.v3"
 )
@@ -32,13 +34,13 @@ func Init(ctx context.Context, p *proxy.Proxy) error {
 	defer file.Close()
 	decoder := yaml.NewDecoder(file)
 
-	var config config.Config
-	err = decoder.Decode(&config)
+	var cfg config.Config
+	err = decoder.Decode(&cfg)
 	if err != nil {
 		log.Error(err, "Failed to decode routeConfig.yml")
 		return err
 	}
-	router, err := config.Decode()
+	router, err := cfg.Decode()
 	if err != nil {
 		log.Error(err, "Failed to decode routeConfig.yml")
 		return err
@@ -53,6 +55,10 @@ func Init(ctx context.Context, p *proxy.Proxy) error {
 	log.Info("Registering Events...")
 	event.Subscribe(p.Event(), 0, events.ChooseInitialServerEvent(router, p))
 	log.Info("Events registered")
+
+	p.Command().Register(brigodier.Literal("treeswitcher").Then(brigodier.Argument("path", brigodier.String).Executes(command.Command(func(c *command.Context) error {
+		return router.RouteCommand(c, p)
+	}))))
 
 	return nil
 }
