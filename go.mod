@@ -1,4 +1,4 @@
-module GateAdvanvedRouting
+module github.com/zERO123331/GateAdvanvedRouting
 
 go 1.24.1
 
