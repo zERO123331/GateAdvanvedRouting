@@ -2,6 +2,7 @@ The code is a mess BUT the plugin currently has following features:
  - configurable routes
  - configurable and addable functions for choosing a server in a route
  - /treeswitcher command for switching between servers via their "directory" instead of their name
+ - 
 The plugin currently has no support for:
  - servers added via the api or the config
  - my other plugins
