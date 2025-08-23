@@ -7,4 +7,6 @@ The plugin currently has no support for:
  - my other plugins
 
 I may have forgotten some features and unsupported features.
+
+Note: all paths are from the root of the tree not the server directory.
 DONT USE THIS IN ITS CURRENT STATE
