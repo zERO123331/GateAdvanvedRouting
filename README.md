@@ -9,5 +9,7 @@ The plugin currently has no support for:
 
 I may have forgotten some features and unsupported features.
 
-Note: all paths are from the root of the tree not the server directory.
+Note: the paths work similar to how they work on linux/macos systems, meaning:
+ - Paths starting with "/" are absolute
+ - Paths NOT starting with "/" are relative to the path of the player
 DONT USE THIS IN ITS CURRENT STATE

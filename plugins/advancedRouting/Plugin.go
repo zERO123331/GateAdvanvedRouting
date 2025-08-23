@@ -4,7 +4,9 @@ import (
 	"GateAdvanvedRouting/plugins/advancedRouting/config"
 	"GateAdvanvedRouting/plugins/advancedRouting/events"
 	"context"
+	"fmt"
 	"os"
+	"strings"
 
 	"github.com/go-logr/logr"
 	"github.com/robinbraemer/event"
@@ -57,9 +59,10 @@ func Init(ctx context.Context, p *proxy.Proxy) error {
 	log.Info("Events registered")
 
 	p.Command().Register(brigodier.Literal("treeswitcher").Then(brigodier.Argument("path", brigodier.String).Executes(command.Command(func(c *command.Context) error {
-		return router.RouteCommand(c, p)
-	}))))
-	p.Command().Register(brigodier.Literal("relative").Then(brigodier.Argument("path", brigodier.String).Executes(command.Command(func(c *command.Context) error {
+		path := fmt.Sprint(c.Arguments["path"].Result)
+		if strings.HasPrefix(path, "/") {
+			return router.RouteCommand(c, p)
+		}
 		return router.RelativeRouteCommand(c, p)
 	}))))
 

@@ -102,9 +102,6 @@ func (r *Router) SetupRoutes(p *proxy.Proxy) error {
 			return err
 		}
 	}
-	for _, v := range r.Servers {
-		fmt.Printf("%s: %s\n", v.Server.Name(), v.Route)
-	}
 	return nil
 }
 
@@ -164,13 +161,11 @@ func (r *Router) GetPlayerRoute(player proxy.Player, proxy *proxy.Proxy) Route {
 	return r.Servers[currentServer.ServerInfo().Name()].Route
 }
 
-func (r *Router) RelativeRoute(Route RelativeRoute, player proxy.Player, proxy *proxy.Proxy) error {
-	return nil
-}
-
 func (r *Router) RouteCommand(c *command.Context, p *proxy.Proxy) error {
 	stringPath := c.Arguments["path"].Result.(string)
+	stringPath = strings.TrimPrefix(stringPath, "/")
 	var path Route = strings.Split(stringPath, "/")
+	path = append(Route{"root"}, path...)
 	player := fmt.Sprint(c.Source)
 
 	err := r.Route(path, p.PlayerByName(player), p)
